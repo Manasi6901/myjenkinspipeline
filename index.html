@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Modern Web Page — Demo</title>
+  <meta name="description" content="A clean, responsive single-page HTML template with minimal JavaScript and accessible markup." />
+  <style>
+    :root{
+      --bg:#0f1724; /* deep blue-gray */
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#7c5cff;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      --max:1100px;
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,var(--bg), #071022 85%);
+      color: #e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:32px 20px;
+      display:flex;
+      justify-content:center;
+      font-size:16px;
+    }
+    .container{max-width:var(--max);width:100%}
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;
+    }
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#4cf2d6);display:flex;align-items:center;justify-content:center;font-weight:700;color:#071022
+    }
+    nav{display:flex;gap:16px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    .btn{background:var(--accent);color:#071022;padding:10px 14px;border-radius:10px;font-weight:700;text-decoration:none}
+
+    .hero{
+      display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-bottom:28px;
+    }
+    .card{background:linear-gradient(180deg,var(--card), rgba(11,18,32,0.6));padding:26px;border-radius:var(--radius);box-shadow:0 8px 30px rgba(2,6,23,0.6);}
+    h1{font-size:34px;margin:0 0 12px 0}
+    p.lead{color:var(--muted);margin:0 0 18px 0}
+
+    .features{display:flex;flex-direction:column;gap:12px}
+    .feature{display:flex;gap:12px;align-items:flex-start}
+    .feature .icon{min-width:44px;height:44px;border-radius:10px;background:var(--glass);display:grid;place-items:center}
+    .feature h3{margin:0;font-size:17px}
+    .feature p{margin:4px 0 0 0;color:var(--muted);font-size:14px}
+
+    .preview{border-radius:12px;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));}
+    .mock-window{background:#071026;border-radius:10px;padding:14px}
+    .code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,monospace;background:#071026;padding:18px;border-radius:8px;overflow:auto}
+
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .small{font-size:13px;color:var(--muted)}
+
+    form{display:flex;flex-direction:column;gap:10px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:inherit}
+    input::placeholder,textarea::placeholder{color:rgba(255,255,255,0.25)}
+    .row{display:flex;gap:10px}
+
+    footer{margin-top:28px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    /* responsiveness */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr;}
+      .grid-3{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:520px){
+      .grid-3{grid-template-columns:1fr}
+      header{flex-direction:column;align-items:flex-start;gap:12px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden>MP</div>
+        <div>
+          <div style="font-weight:800">ModernPage</div>
+          <div class="small">A clean responsive template</div>
+        </div>
+      </div>
+      <nav aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#preview">Preview</a>
+        <a href="#contact">Contact</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="card" role="region" aria-labelledby="main-heading">
+          <h1 id="main-heading">Beautiful, simple, and responsive HTML starter</h1>
+          <p class="lead">Ship fast with a lightweight, accessible single-page template that includes a hero, features, preview area, and contact form — all in one file.</p>
+
+          <div class="features" id="features">
+            <div class="feature">
+              <div class="icon" aria-hidden>⚡️</div>
+              <div>
+                <h3>Performance-minded</h3>
+                <p>Minimal CSS and vanilla JavaScript — fast to load and easy to customise.</p>
+              </div>
+            </div>
+
+            <div class="feature">
+              <div class="icon" aria-hidden>🛠</div>
+              <div>
+                <h3>Accessible markup</h3>
+                <p>Semantic HTML and clear focus states help screen readers and keyboard users.</p>
+              </div>
+            </div>
+
+            <div class="feature">
+              <div class="icon" aria-hidden>🎨</div>
+              <div>
+                <h3>Customizable style</h3>
+                <p>Easy theme tokens and spacing to make it your own.</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:18px;display:flex;gap:10px;align-items:center">
+            <a class="btn" href="#contact">Start a project</a>
+            <a href="#preview" style="color:var(--muted);text-decoration:none;font-weight:700">View demo →</a>
+          </div>
+        </div>
+
+        <aside class="preview" id="preview" aria-label="Live preview">
+          <div class="mock-window">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+              <div class="small">modernpage.local</div>
+              <div class="small">● ● ●</div>
+            </div>
+            <div class="code" aria-hidden>
+&lt;header&gt;&lt;h1&gt;Hello&lt;/h1&gt;&lt;/header&gt;
+            </div>
+          </div>
+
+          <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div class="card small">Fast HTML + CSS</div>
+            <div class="card small">Vanilla JS</div>
+            <div class="card small">Responsive</div>
+            <div class="card small">Accessible</div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="card" style="margin-bottom:18px" aria-labelledby="contact">
+        <h2 id="contact">Contact</h2>
+        <p class="small">Drop a quick message — this form is non-functional in the static demo but includes client-side validation.</p>
+
+        <form onsubmit="handleSubmit(event)">
+          <div class="row">
+            <input type="text" id="name" name="name" placeholder="Your name" required aria-required="true" />
+            <input type="email" id="email" name="email" placeholder="Email" required aria-required="true" />
+          </div>
+          <textarea id="message" name="message" rows="4" placeholder="How can we help?" required></textarea>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="btn" type="submit">Send message</button>
+            <div id="status" class="small" aria-live="polite"></div>
+          </div>
+        </form>
+      </section>
+
+      <section class="card grid-3" aria-label="Extras">
+        <div>
+          <h3>Quick start</h3>
+          <p class="small">Copy this file to your project root. Edit the tokens in the :root block to change colors and spacing.</p>
+        </div>
+        <div>
+          <h3>License</h3>
+          <p class="small">Free to use — include attribution if you share publicly.</p>
+        </div>
+        <div>
+          <h3>Support</h3>
+          <p class="small">Open an issue on your repo or email hello@modernpage.dev</p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> ModernPage — Built with care.</div>
+      <div class="small">Made by you · HTML • CSS • JS</div>
+    </footer>
+  </div>
+
+  <script>
+    // small client-side behaviour
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const status = document.getElementById('status');
+      if(!name){
+        status.textContent = 'Please enter your name.'; return;
+      }
+      status.textContent = 'Thanks, ' + (name.split(' ')[0] || name) + '! (demo only)';
+      // In a real project you'd post this to an API endpoint here.
+      setTimeout(()=>{status.textContent='Message queued — demo only.'},1200);
+    }
+  </script>
+</body>
+</html>
+
